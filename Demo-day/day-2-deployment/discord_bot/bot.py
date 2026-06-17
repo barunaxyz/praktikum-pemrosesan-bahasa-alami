@@ -56,9 +56,9 @@ async def on_message(message: discord.Message):
     triggered = False
     user_text = text
 
-    if text.startswith(BOT_PREFIX + "chat"):
+    if text.startswith(BOT_PREFIX):
         triggered = True
-        user_text = text[len(BOT_PREFIX + "chat") :].strip()
+        user_text = text[len(BOT_PREFIX) :].strip()
     elif client.user and client.user.mentioned_in(message):
         triggered = True
         user_text = text
@@ -66,14 +66,14 @@ async def on_message(message: discord.Message):
             user_text = user_text.replace(mention.mention, "").strip()
 
     if MENTION_ONLY and not (client.user and client.user.mentioned_in(message)):
-        if not text.startswith(BOT_PREFIX + "chat"):
+        if not text.startswith(BOT_PREFIX):
             return
 
     if not triggered:
         return
 
     if not user_text:
-        await message.channel.send("Kirim pertanyaan setelah `!chat` atau mention bot.")
+        await message.channel.send(f"Kirim pertanyaan setelah `{BOT_PREFIX}` atau mention bot.")
         return
 
     async with message.channel.typing():

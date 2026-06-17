@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Model checkpoints & binary files
+*.bin
+*.pt
+*.tar
+*.pkl
+*.npy
+*.safetensors
+
+# TensorBoard logs
+runs/
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

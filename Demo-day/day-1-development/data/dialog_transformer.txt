@@ -13,3 +13,118 @@ Python pip install gagal?|Gunakan python3 -m pip install --user nama_paket atau 
 Docker permission denied?|Tambahkan user ke grup docker: sudo usermod -aG docker $USER lalu logout.
 Disk hampir penuh?|Jalankan du -sh /* untuk cek folder besar, lalu apt autoremove dan apt clean.
 Laptop panas saat training model?|Kurangi batch size, gunakan GPU cloud, atau aktifkan throttle monitoring.
+Cara konek WiFi eduroam?|Pilih jaringan eduroam, masukkan username@kampus.ac.id dan password SSO.
+WiFi sering putus nyambung?|Periksa apakah terlalu banyak perangkat terhubung, coba pindah ke band 5 GHz.
+Internet kampus lambat sekali?|Coba gunakan kabel LAN di lab atau lapor ke UPT TIK kampus.
+Tidak bisa akses website kampus?|Coba flush DNS: ipconfig /flushdns atau gunakan DNS Google 8.8.8.8.
+Bagaimana setting proxy kampus?|Buka pengaturan jaringan browser, masukkan proxy kampus dan port yang diberikan UPT TIK.
+Cara install VS Code di Ubuntu?|Jalankan sudo snap install code --classic atau unduh deb dari website resmi.
+VS Code tidak bisa run Python?|Pastikan extension Python terinstal dan interpreter Python sudah dipilih.
+Jupyter notebook error?|Install ulang dengan pip install notebook dan jalankan jupyter notebook.
+Google Colab lambat?|Pastikan runtime GPU aktif di menu Runtime > Change Runtime Type.
+Anaconda tidak dikenali di terminal?|Jalankan conda init bash lalu tutup dan buka kembali terminal.
+Cara install TensorFlow?|Jalankan pip install tensorflow dan pastikan versi Python kompatibel.
+PyTorch tidak detect GPU?|Pastikan driver NVIDIA dan CUDA toolkit terinstal, cek dengan nvidia-smi.
+Error CUDA out of memory?|Kurangi batch size atau gunakan gradient accumulation untuk hemat memori GPU.
+Model training loss tidak turun?|Cek learning rate terlalu besar, coba turunkan atau gunakan scheduler.
+Cara save model PyTorch?|Gunakan torch.save(model.state_dict(), 'model.pth') untuk menyimpan model.
+Cara load model PyTorch?|Gunakan model.load_state_dict(torch.load('model.pth')) lalu model.eval().
+Apa itu overfitting?|Overfitting terjadi saat model terlalu hafal data training sehingga buruk di data baru.
+Cara mengatasi overfitting?|Gunakan dropout, early stopping, data augmentation, atau tambah data training.
+Apa itu underfitting?|Underfitting terjadi saat model terlalu sederhana untuk menangkap pola data.
+Apa perbedaan CPU dan GPU untuk training?|GPU jauh lebih cepat untuk training deep learning karena arsitektur paralel.
+Cara cek penggunaan GPU?|Gunakan nvidia-smi di terminal untuk melihat status dan memory GPU.
+Error module not found?|Install modul yang kurang dengan pip install nama_modul.
+Cara buat virtual environment?|Jalankan python -m venv myenv lalu aktifkan dengan source myenv/bin/activate.
+Virtual environment tidak aktif?|Pastikan menjalankan source venv/bin/activate di Linux atau venv\Scripts\activate di Windows.
+Cara clone repository Git?|Jalankan git clone URL_REPOSITORY di terminal.
+Git conflict saat merge?|Edit file yang conflict, hapus marker <<<< dan >>>>, lalu git add dan git commit.
+Cara buat branch baru di Git?|Jalankan git checkout -b nama_branch untuk membuat dan pindah ke branch baru.
+Git pull error?|Pastikan tidak ada perubahan yang belum di-commit, lakukan git stash terlebih dahulu.
+Cara upload file ke GitHub?|Lakukan git add, git commit, lalu git push origin main.
+SSH key untuk GitHub?|Generate dengan ssh-keygen -t ed25519, lalu tambahkan public key ke Settings GitHub.
+Cara install Node.js?|Download dari nodejs.org atau gunakan nvm install --lts untuk versi terbaru.
+NPM install error?|Coba hapus node_modules dan package-lock.json, lalu jalankan npm install ulang.
+React app tidak bisa start?|Pastikan port 3000 tidak digunakan dan jalankan npm start.
+Error port already in use?|Cari proses yang menggunakan port: lsof -i :PORT, lalu kill prosesnya.
+Database MySQL tidak bisa connect?|Periksa service MySQL berjalan: sudo systemctl status mysql.
+Cara install MySQL di Ubuntu?|Jalankan sudo apt install mysql-server lalu sudo mysql_secure_installation.
+Query SQL lambat?|Tambahkan index pada kolom yang sering digunakan di WHERE clause.
+MongoDB tidak bisa start?|Cek log error di /var/log/mongodb dan pastikan direktori data ada.
+Cara backup database?|Gunakan mysqldump untuk MySQL atau mongodump untuk MongoDB.
+PostgreSQL permission denied?|Atur hak akses di pg_hba.conf dan restart service PostgreSQL.
+Redis connection refused?|Pastikan redis-server berjalan: sudo systemctl start redis.
+Cara deploy aplikasi ke server?|Gunakan SSH ke server, clone repo, install dependencies, lalu jalankan dengan PM2 atau systemd.
+Nginx error 502 Bad Gateway?|Periksa apakah backend application berjalan dan port konfigurasi Nginx benar.
+Apache tidak bisa start?|Cek port 80 tidak digunakan dan konfigurasi benar: sudo apachectl configtest.
+SSL certificate expired?|Perbarui sertifikat dengan certbot renew atau minta sertifikat baru.
+Cara install Docker?|Ikuti panduan resmi Docker: sudo apt install docker.io lalu sudo systemctl enable docker.
+Docker container tidak bisa start?|Cek log dengan docker logs CONTAINER_ID untuk melihat error.
+Docker image terlalu besar?|Gunakan multi-stage build dan base image yang lebih kecil seperti alpine.
+Cara buat Dockerfile?|Buat file Dockerfile dengan FROM, COPY, RUN, dan CMD sesuai kebutuhan aplikasi.
+Docker compose error?|Pastikan format YAML benar dan versi docker-compose kompatibel.
+Kubernetes pod CrashLoopBackOff?|Cek log pod: kubectl logs POD_NAME untuk identifikasi masalah.
+Cara install Java?|Jalankan sudo apt install openjdk-17-jdk untuk Java 17.
+Java CLASSPATH error?|Set CLASSPATH dengan export CLASSPATH=/path/to/classes atau gunakan -cp flag.
+Maven build gagal?|Periksa pom.xml dan koneksi internet untuk download dependencies.
+Cara compile program C?|Gunakan gcc nama_file.c -o output lalu jalankan ./output.
+Segmentation fault di C?|Periksa akses memori: pointer null, array out of bounds, atau free ganda.
+Makefile error?|Pastikan menggunakan tab bukan spasi untuk indentasi di Makefile.
+Cara install GCC?|Jalankan sudo apt install build-essential untuk install GCC dan tools pendukung.
+LaTeX tidak bisa compile?|Pastikan paket yang dibutuhkan terinstal dan tidak ada syntax error.
+Cara install LaTeX di Ubuntu?|Jalankan sudo apt install texlive-full untuk instalasi lengkap.
+Overleaf lambat?|Pecah dokumen menjadi beberapa file dan gunakan \include untuk organisasi.
+PowerPoint tidak bisa dibuka?|Coba buka dengan LibreOffice Impress atau repair file dengan fitur bawaan.
+Zoom audio tidak keluar?|Periksa pengaturan audio di Zoom dan pastikan speaker yang benar dipilih.
+Microsoft Teams crash?|Clear cache Teams dan reinstall aplikasi.
+Google Meet laggy?|Matikan kamera jika bandwidth rendah dan gunakan koneksi kabel.
+Cara screenshot di Linux?|Gunakan tombol PrintScreen atau install gnome-screenshot.
+Terminal tidak bisa paste?|Gunakan Ctrl+Shift+V untuk paste di terminal Linux.
+Cara zip folder di Linux?|Gunakan zip -r output.zip folder_name untuk kompresi.
+Cara extract tar.gz?|Jalankan tar -xzf nama_file.tar.gz di terminal.
+Permission denied saat jalankan script?|Tambahkan izin eksekusi: chmod +x nama_script.sh.
+Crontab tidak jalan?|Cek path lengkap di crontab dan pastikan script punya izin eksekusi.
+Cara cek disk space?|Gunakan df -h untuk melihat penggunaan disk setiap partisi.
+Cara cek RAM usage?|Gunakan free -h atau htop untuk monitoring memori.
+Process zombie di Linux?|Kill parent process-nya atau gunakan kill -9 PID.
+Swap memory penuh?|Tambah swap file atau kurangi proses yang berjalan: sudo swapoff -a && sudo swapon -a.
+Cara mount USB drive?|Gunakan sudo mount /dev/sdb1 /mnt/usb setelah cek perangkat dengan lsblk.
+Grub rescue error?|Boot dari USB live, install boot-repair, lalu jalankan repair.
+Dual boot Windows Linux?|Install Windows dulu, lalu install Linux dan GRUB akan mendeteksi keduanya.
+Partisi tidak terdeteksi?|Gunakan sudo fdisk -l atau gparted untuk melihat semua partisi.
+Sound tidak keluar di Ubuntu?|Buka Settings > Sound, pilih output device yang benar.
+Bluetooth tidak bisa pair?|Restart bluetooth service: sudo systemctl restart bluetooth.
+Touchpad tidak berfungsi?|Install driver: sudo apt install xserver-xorg-input-synaptics.
+Brightness tidak bisa diatur?|Edit file /etc/default/grub dan tambahkan acpi_backlight=vendor.
+Webcam tidak terdeteksi?|Cek apakah modul uvcvideo loaded: lsmod | grep uvcvideo.
+Monitor eksternal tidak terdeteksi?|Cek kabel dan jalankan xrandr untuk mendeteksi display.
+Cara remote desktop?|Gunakan SSH dengan X forwarding: ssh -X user@host, atau install RDP.
+Cara transfer file via SCP?|Gunakan scp file.txt user@host:/path/tujuan untuk copy file.
+FTP connection refused?|Pastikan vsftpd berjalan dan firewall mengizinkan port 21.
+Firewall block akses?|Cek aturan firewall: sudo ufw status dan tambahkan allow jika perlu.
+Virus di Linux?|Install ClamAV: sudo apt install clamav lalu scan dengan clamscan -r /home.
+Cara encrypt file?|Gunakan gpg -c nama_file untuk enkripsi simetris.
+Password root lupa?|Boot ke recovery mode, pilih root shell, lalu jalankan passwd.
+Cara tambah user baru?|Gunakan sudo adduser nama_user untuk membuat akun baru.
+Cara hapus user?|Gunakan sudo deluser --remove-home nama_user untuk hapus user dan home directory.
+File terhapus tidak sengaja?|Coba recovery dengan testdisk atau photorec jika belum tertimpa.
+Cara cek log sistem?|Gunakan journalctl -xe atau lihat file di /var/log/.
+Systemd service gagal start?|Cek status: systemctl status nama_service dan log: journalctl -u nama_service.
+Cara buat systemd service?|Buat file .service di /etc/systemd/system/ dengan konfigurasi ExecStart.
+Network interface down?|Aktifkan dengan sudo ip link set eth0 up atau sudo ifconfig eth0 up.
+DNS resolution gagal?|Periksa /etc/resolv.conf dan pastikan nameserver yang benar terdaftar.
+Cara set static IP?|Edit file /etc/netplan/ dengan alamat IP, gateway, dan DNS yang diinginkan.
+Pip upgrade semua paket?|Jalankan pip list --outdated lalu pip install --upgrade nama_paket.
+Conda environment conflict?|Buat environment baru: conda create -n myenv python=3.10 untuk menghindari konflik.
+Jupyter kernel mati?|Restart kernel dari menu atau install ulang ipykernel: pip install ipykernel.
+Pandas read CSV error?|Cek encoding file: coba pd.read_csv('file.csv', encoding='utf-8') atau 'latin1'.
+Matplotlib plot tidak muncul?|Tambahkan plt.show() di akhir kode atau gunakan %matplotlib inline di Jupyter.
+Sklearn import error?|Install scikit-learn: pip install scikit-learn, bukan sklearn.
+Numpy version incompatible?|Upgrade numpy: pip install --upgrade numpy sesuai kebutuhan library lain.
+Cara install CUDA toolkit?|Download dari website NVIDIA sesuai versi GPU dan OS, lalu ikuti panduan instalasi.
+Hugging Face model download lambat?|Gunakan huggingface-cli download atau set HF_HOME ke disk yang lebih cepat.
+Streamlit app tidak bisa diakses?|Jalankan dengan streamlit run app.py --server.port 8501 dan cek firewall.
+Flask app error 500?|Aktifkan debug mode: app.run(debug=True) untuk melihat detail error.
+FastAPI CORS error?|Tambahkan middleware CORS: app.add_middleware(CORSMiddleware, allow_origins=["*"]).
+API rate limit exceeded?|Tunggu beberapa saat atau gunakan API key untuk meningkatkan limit.
+Webhook tidak menerima data?|Pastikan URL webhook benar dan server bisa diakses dari luar (gunakan ngrok untuk testing).

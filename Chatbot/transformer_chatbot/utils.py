@@ -111,9 +111,9 @@ def save_checkpoint(epoch, epochs_since_improvement, model, optimizer, loss, is_
 
     filename = 'checkpoint.tar'
     torch.save(state, filename)
-    # If this checkpoint is the best so far, store a copy so it doesn't get overwritten by a worse checkpoint
+    import shutil
     if is_best:
-        torch.save(state, 'BEST_checkpoint.tar')
+        shutil.copyfile(filename, 'BEST_checkpoint.tar')
 
 
 def clip_gradient(optimizer, grad_clip):

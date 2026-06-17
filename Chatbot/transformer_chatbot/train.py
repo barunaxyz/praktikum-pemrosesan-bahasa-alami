@@ -108,7 +108,7 @@ def train_net(args):
         # Save checkpoint
         save_checkpoint(epoch, epochs_since_improvement, model, optimizer, best_loss, is_best)
 
-        test(model, logger)
+        # test(model, logger)
 
 
 def train(train_loader, model, optimizer, epoch, logger, writer):
@@ -217,7 +217,7 @@ def test(model, logger):
         sentence_in = sample['in']
         sentence_out = sample['out']
 
-        input = torch.from_numpy(np.array(sentence_in, dtype=np.long)).to(Config.device)
+        input = torch.from_numpy(np.array(sentence_in, dtype=np.int64)).to(Config.device)
         input_length = torch.LongTensor([len(sentence_in)]).to(Config.device)
 
         sentence_in = ''.join([idx2char[idx] for idx in sentence_in])

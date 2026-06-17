@@ -6,6 +6,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
 from backend.app.config import CHATBOT_ROOT, TRANSFORMER_CHECKPOINT, TRANSFORMER_VOCAB
 from backend.app.engines.base import ChatEngine
 

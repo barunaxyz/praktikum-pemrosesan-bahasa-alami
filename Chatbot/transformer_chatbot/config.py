@@ -16,7 +16,7 @@ class Config:
     device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
     # Path korpus mentah (format: pertanyaan|jawaban per baris)
-    train_filename = './data/12万对话语料青云库.csv'
+    train_filename = '../../Demo-day/day-1-development/data/dialog_transformer.txt'
 
     # Kosakata dan data terproses
     vocab_file = './data/vocab.pkl'
@@ -29,11 +29,11 @@ class Config:
     unk_id = 3
     IGNORE_ID = -1
 
-    maxlen_in = 50
-    maxlen_out = 50
+    maxlen_in = 200
+    maxlen_out = 200
 
     # Ukuran kosakata (perbarui setelah pre_process.py)
-    vocab_size = 5884
+    vocab_size = 88
 
     grad_clip = 1.0  # clip gradients at an absolute value of (-1, 1)
 

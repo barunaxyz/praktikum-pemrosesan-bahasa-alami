@@ -18,12 +18,12 @@ class Config:
     bert_chinese_vocab = './data/vocab.txt'
     pretrain_model_path = './data/pytorch_model.bin'
 
-    batch_size = 2
+    batch_size = 16
 
-    learning_rate = 1e-5
+    learning_rate = 1e-4
     max_length = 100
 
-    EPOCH = 1000
+    EPOCH = 200
 
 
 

@@ -86,9 +86,13 @@ if __name__ == '__main__':
 
     np.random.shuffle(samples)
     num_samples = len(samples)
-    # Validasi 1000 sampel, uji 10 sampel, sisanya latih
-    num_valid = 1000
-    num_test = 10
+    
+    if num_samples > 1200:
+        num_valid = 1000
+        num_test = 10
+    else:
+        num_valid = max(1, int(num_samples * 0.1))
+        num_test = max(1, int(num_samples * 0.1))
 
     valid = samples[:num_valid]
     test = samples[num_valid:num_valid + num_test]

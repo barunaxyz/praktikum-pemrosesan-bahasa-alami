@@ -61,7 +61,7 @@ class Qingyun11wChatDataset(Dataset):
         sample = self.sampeles[i]
         src_text = sample['in']
         tgt_text = sample['out']
-        return np.array(src_text, dtype=np.long), np.array(tgt_text, dtype=np.long)
+        return np.array(src_text, dtype=np.int64), np.array(tgt_text, dtype=np.int64)
 
     def __len__(self):
         return len(self.sampeles)

@@ -108,7 +108,7 @@ class Seq2SeqModel(nn.Module):
             # 展平
             logit_score = logit_score.view(-1)
             hype_score, hype_pos = torch.topk(logit_score, beam_size)
-            indice1 = hype_pos / scores.shape[-1]  # 行索引
+            indice1 = hype_pos // scores.shape[-1]  # 行索引
             indice2 = hype_pos % scores.shape[-1]  # 列索引
 
             # 下面需要更新一下输出了
@@ -117,8 +117,8 @@ class Seq2SeqModel(nn.Module):
             # 为啥有这个[],就是因为要过滤掉结束的序列。
             next_chars = []  # 用来保存新预测出来的一个字符，继续接到输入序列后面，再去预测新字符
             for i_1, i_2, score in zip(indice1, indice2, hype_score):
-                i_1 = i_1.item()
-                i_2 = i_2.item()
+                i_1 = int(i_1.item())
+                i_2 = int(i_2.item())
                 socre = score.item()
 
                 hype_id = output_ids[i_1] + [i_2]  # 保存所有输出的序列，而不仅仅是新预测的单个字符

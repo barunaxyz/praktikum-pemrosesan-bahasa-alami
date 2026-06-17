@@ -22,10 +22,15 @@ from rlog import _log_normal, _log_warning, _log_info, _log_error, _log_toomuch,
 def load_model(model, pretrain_model_path):
     """Memuat bobot BERT pra-latih ke dalam model."""
     checkpoint = torch.load(pretrain_model_path)
-    # Saat awal pelatihan, muat hanya lapisan bert dari checkpoint pra-latih
-    checkpoint = {k[5:]: v for k, v in checkpoint.items()
-                  if k[:4] == "bert" and "pooler" not in k}
-    model.load_state_dict(checkpoint, strict=False)
+    new_checkpoint = {}
+    for k, v in checkpoint.items():
+        if "pooler" in k:
+            continue
+        if not k.startswith("bert."):
+            new_checkpoint["bert." + k] = v
+        else:
+            new_checkpoint[k] = v
+    model.load_state_dict(new_checkpoint, strict=False)
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     print("Model BERT pra-latih berhasil dimuat.")
@@ -38,7 +43,7 @@ def train():
 
     # Inisialisasi model
     word2idx = load_bert_vocab()
-    bertconfig = BertConfig(vocab_size=len(word2idx))
+    bertconfig = BertConfig(vocab_size=50000)
     bert_model = Seq2SeqModel(config=bertconfig)
     # Muat bobot pra-latih
     load_model(bert_model, Config.pretrain_model_path)

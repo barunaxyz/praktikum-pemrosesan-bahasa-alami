@@ -16,7 +16,7 @@ if __name__ == '__main__':
     checkpoint = 'BEST_checkpoint.tar'
     print('loading {}...'.format(checkpoint))
     start = time.time()
-    checkpoint = torch.load(checkpoint)
+    checkpoint = torch.load(checkpoint, weights_only=False)
     print('elapsed {} sec'.format(time.time() - start))
     model = checkpoint['model']
     print(type(model))

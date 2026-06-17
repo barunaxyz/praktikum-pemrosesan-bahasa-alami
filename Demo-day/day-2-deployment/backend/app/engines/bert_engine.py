@@ -38,10 +38,10 @@ class BertChatEngine(ChatEngine):
         os.chdir(bert_dir)
         try:
             word2idx = load_bert_vocab()
-            config = BertConfig(len(word2idx))
-            model = Seq2SeqModel(config)
+            bertconfig = BertConfig(vocab_size=50000)
+            model = Seq2SeqModel(config=bertconfig)
             state = torch.load(self.checkpoint, map_location=self.device)
-            model.load_state_dict(state)
+            model.load_state_dict(state, strict=False)
             model.eval()
             self._model = model
         finally:
@@ -53,4 +53,5 @@ class BertChatEngine(ChatEngine):
         text = message.strip()
         if not text:
             return "Silakan kirim pesan yang tidak kosong."
+        # Gunakan model IndoBERT
         return self._model.generate(text, beam_size=beam_size, device=self.device)
